@@ -117,7 +117,41 @@ const translations = {
   }
 };
 
-const serviceIcons = ["↗", "⌕", "◎", "◇", "⌘", "✳"];
+
+const serviceIcons = [
+  <svg key="website" viewBox="0 0 64 64" className="h-8 w-8" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="7" y="11" width="50" height="39" rx="3" />
+    <path d="M7 20h50M14 15.5h.5M19 15.5h.5M24 15.5h.5M24 32h16M24 38h10M43 29l8 8-5 1-2 5-4-14z" />
+  </svg>,
+
+  <svg key="seo" viewBox="0 0 64 64" className="h-8 w-8" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="27" cy="27" r="15" />
+    <path d="M38 38l13 13M27 18v6l5 3M27 11v2M12 27h2M40 27h2" />
+  </svg>,
+
+  <svg key="maps" viewBox="0 0 64 64" className="h-8 w-8" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M32 55s19-17 19-32a19 19 0 1 0-38 0c0 15 19 32 19 32z" />
+    <circle cx="32" cy="23" r="7" />
+    <path d="M24 43h16" />
+  </svg>,
+
+  <svg key="platforms" viewBox="0 0 64 64" className="h-8 w-8" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="9" y="9" width="46" height="46" rx="3" />
+    <path d="M9 22h46M22 22v33" />
+    <rect x="28" y="29" width="19" height="16" rx="1" />
+    <path d="M32 34h11M32 39h7M15 15h.5M19 15h.5" />
+  </svg>,
+
+  <svg key="hosting" viewBox="0 0 64 64" className="h-8 w-8" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M18 42H14a9 9 0 0 1 0-18 15 15 0 0 1 28-4 11 11 0 0 1 8 22H46M32 52V32M24 40l8-8 8 8" />
+  </svg>,
+
+  <svg key="consulting" viewBox="0 0 64 64" className="h-8 w-8" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="32" cy="32" r="22" />
+    <circle cx="32" cy="32" r="13" />
+    <path d="M32 10v9M54 32h-9M32 54v-9M10 32h9M32 25l3 7-3 7-3-7 3-7z" />
+  </svg>,
+];
 
 export default function Home() {
   const [language, setLanguage] = useState<"EN" | "DE" | "RO">("EN");
@@ -137,27 +171,27 @@ const serviceImages = [
     <main className="min-h-screen bg-[#0b0b0b] text-[#eeeae2] selection:bg-[#c5a46d] selection:text-black">
       
 <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0b0b0b]/95 backdrop-blur-xl">
-
   {/* BARA PRINCIPALA */}
-  <div className="mx-auto flex w-full items-center justify-between px-6 py-3 lg:px-10">
+  <div className="mx-auto flex w-full items-center justify-between px-4 py-2 sm:px-6 sm:py-3 lg:px-10">
 
     {/* LOGO STANGA */}
     <a href="#home" onClick={() => setMenuOpen(false)} className="group flex items-center gap-1">
-      <span className="text-4xl text-[#c5a46d] transition duration-300 group-hover:scale-110">
-        ♛
-      </span>
-      <span className="flex flex-col leading-none">
-        <span className="text-xl font-semibold tracking-[0.17em]">
-          MONARCH
-        </span>
-        <span className="mt-1 text-[10px] tracking-[0.55em] text-[#c5a46d]">
-          DIGITAL
-        </span>
-      </span>
-    </a>
+  <span className="text-3xl text-[#c5a46d] transition duration-300 group-hover:scale-110">
+    ♛
+  </span>
+
+  <span className="flex flex-col leading-[0.7]">
+    <span className="text-sm font-semibold tracking-[0.13em]">
+      MONARCH
+    </span>
+    <span className="mt-0.5 text-[8px] tracking-[0.38em] text-[#c5a46d]">
+      DIGITAL
+    </span>
+  </span>
+</a>
 
     {/* LIMBA + BUTON MENIU DREAPTA */}
-    <div className="flex items-center gap-6">
+    <div className="flex items-center gap-3 sm:gap-6">
 
       <div className="flex gap-2 text-xs font-semibold tracking-widest">
         {(["EN", "DE", "RO"] as const).map((lang) => (
@@ -178,11 +212,12 @@ const serviceImages = [
 
       <button
         type="button"
-        onClick={() => setMenuOpen(!menuOpen)}
+        onClick={() => setMenuOpen((prev) => !prev)}
+        
         aria-label={menuOpen ? "Close menu" : "Open menu"}
         aria-expanded={menuOpen}
         aria-controls="monarch-menu"
-        className="flex h-11 w-11 items-center justify-center border border-[#c5a46d]/40 text-2xl text-[#c5a46d] transition duration-300 hover:bg-[#c5a46d] hover:text-black"
+       className="flex h-8 w-8 sm:h-11 sm:w-11 items-center justify-center text-xl sm:text-2xl text-[#c5a46d] transition duration-300 hover:text-white"
       >
         <span className="transition-transform duration-300">
           {menuOpen ? "×" : "☰"}
@@ -196,11 +231,11 @@ const serviceImages = [
 {/* MENIU DESCHIS */}
 <div
   id="monarch-menu"
-  className={`absolute right-6 top-full z-50 grid w-[calc(100%-3rem)] max-w-sm transition-all duration-500 ease-in-out lg:right-10 ${
-    menuOpen
-      ? "grid-rows-[1fr] opacity-100"
-      : "grid-rows-[0fr] opacity-0"
-  }`}
+ className={`absolute right-4 top-full z-50 grid w-[calc(100%-2rem)] max-w-sm transition-all duration-500 ease-in-out sm:right-6 lg:right-10 ${
+  menuOpen
+    ? "visible grid-rows-[1fr] opacity-100"
+    : "invisible grid-rows-[0fr] opacity-0 pointer-events-none"
+}`}
 >
   <div className="overflow-hidden">
     <nav className="ml-auto w-full max-w-sm border border-white/10 bg-[#101010] shadow-2xl">
@@ -214,7 +249,7 @@ const serviceImages = [
           {t.nav.map((item, i) => (
   <a
     key={item}
-    href={["#home", "#services", "#portfolio", "#about", "#contact"][i]}
+    href={["#home", "/services", "#portfolio", "#about", "#contact"][i]}
     onClick={() => setMenuOpen(false)}
     className="group flex items-center justify-between border-b border-white/10 py-5 transition hover:border-[#c5a46d]/50"
   >
@@ -252,7 +287,7 @@ const serviceImages = [
 
 
       
-<section id="home" className="relative flex min-h-720px items-center overflow-hidden px-6 py-28 lg:min-h-790px lg:px-10">
+<section id="home" className="relative flex min-h-600px items-center overflow-hidden px-6 py-20 sm:min-h-680px lg:min-h-790px lg:px-10 lg:py-28">
 
  {/* IMAGINE DE FUNDAL */}
 <div className="absolute inset-0 z-0">
@@ -298,7 +333,7 @@ const serviceImages = [
 
     <div className="monarch-fade-up monarch-delay-4 mt-8 flex flex-wrap gap-3">
       <a
-        href="#services"
+        href="/services"
         className="bg-[#c5a46d] px-7 py-4 text-[10px] font-bold tracking-[0.16em] text-black transition hover:bg-[#e0c18c]"
       >
         {t.explore} ↗
@@ -314,7 +349,7 @@ const serviceImages = [
 
   </div>
 
-  <div className="monarch-fade-up monarch-delay-5 mt-16 flex items-center gap-4 text-[9px] tracking-[0.3em] text-white/40">
+  <div className="monarch-fade-up monarch-delay-5 mt-8 flex items-center gap-2 text-[9px] tracking-[0.3em] text-white/40">
     <span className="h-8 w-px bg-[#c5a46d]" />
     {t.scroll}
   </div>
@@ -345,7 +380,7 @@ const serviceImages = [
       </p>
 
       <a
-        href="#contact"
+       href="/services"
         className="mt-8 inline-flex items-center gap-3 bg-[#c5a46d] px-6 py-3 text-[10px] font-bold tracking-[0.12em] text-black transition duration-300 hover:bg-[#e0c18c]"
       >
         {t.explore} →
@@ -359,16 +394,16 @@ const serviceImages = [
       {t.services.map((service, i) => (
         <article
           key={service[0]}
-          className="group relative min-h-145px overflow-hidden rounded-md border border-white/15 bg-[#111111] p-5 transition-all duration-300 hover:border-[#c5a46d]/60 hover:bg-[#171613]"
+          className="group relative min-h-165px overflow-hidden rounded-md border border-white/10 bg-[#101010] p-6 transition-all duration-500 hover:border-[#c5a46d]/40 hover:bg-[#151412]"
         >
 
           {/* LUMINA DISCRETA */}
-          <div className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-#c5a46d/0.04 blur-2xl transition duration-500 group-hover:bg-[#c5a46d]/10" />
+          <div className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-[#c5a46d]/5 blur-2xl transition duration-500 group-hover:bg-[#c5a46d]/10" />
 
           <div className="relative flex h-full gap-4">
 
             {/* ICON */}
-            <div className="flex w-10 shrink-0 items-start justify-center pt-1 text-3xl text-[#c5a46d] transition-transform duration-300 group-hover:scale-110">
+            <div className="flex w-10 shrink-0 items-start justify-center pt-1 text-[#c5a46d] transition-all duration-500 group-hover:scale-110 group-hover:text-[#e0c18c]">
               {serviceIcons[i]}
             </div>
 
@@ -400,27 +435,65 @@ const serviceImages = [
   </div>
 </section>
 
-      <section id="portfolio" className="px-6 py-28 lg:px-10">
-        <div className="mx-auto max-w-7xl">
-          <div className="grid gap-14 lg:grid-cols-2 lg:items-center">
-            <div>
-              <p className="mb-5 text-[10px] font-bold tracking-[0.35em] text-[#c5a46d]">{t.portfolioLabel}</p>
-              <h2 className="text-4xl font-light md:text-5xl">{t.portfolioTitle}</h2>
-              <p className="mt-7 max-w-lg text-sm leading-8 text-white/50">{t.portfolioText}</p>
-              <a href="#contact" className="mt-9 inline-flex border-b border-[#c5a46d] pb-3 text-[10px] font-bold tracking-[0.2em] text-[#c5a46d] transition hover:text-white">{t.portfolioButton} ↗</a>
-            </div>
-            <div className="relative flex min-h-340px items-center justify-center overflow-hidden border border-[#c5a46d]/20 bg-linear-to-br from-[#1c1a16] to-[#0b0b0b] p-10">
-              <div className="absolute inset-5 border border-[#c5a46d]/10" />
-              <div className="relative text-center">
-                <span className="text-6xl text-[#c5a46d]">♛</span>
-                <p className="mt-5 text-2xl font-semibold tracking-[0.2em]">MONARCH</p>
-                <p className="mt-2 text-xs tracking-[0.65em] text-[#c5a46d]">DIGITAL</p>
-                <p className="mt-8 text-[9px] tracking-[0.3em] text-white/30">CREATIVE DIGITAL EXPERIENCES</p>
-              </div>
-            </div>
-          </div>
+     
+<section id="portfolio" className="px-6 py-24 lg:px-10 lg:py-32">
+  <div className="mx-auto max-w-7xl">
+    <div className="grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+
+      {/* TEXT PORTFOLIO */}
+      <div>
+        <p className="mb-5 text-[10px] font-bold tracking-[0.35em] text-[#c5a46d]">
+          {t.portfolioLabel}
+        </p>
+
+        <h2 className="text-4xl font-light leading-tight tracking-tight md:text-5xl">
+          {t.portfolioTitle}
+        </h2>
+
+        <p className="mt-7 max-w-lg text-sm leading-8 text-white/55">
+          {t.portfolioText}
+        </p>
+
+        <a
+          href="#contact"
+          className="mt-9 inline-flex items-center gap-3 border-b border-[#c5a46d] pb-3 text-[10px] font-bold tracking-[0.2em] text-[#c5a46d] transition hover:text-white"
+        >
+          {t.portfolioButton} ↗
+        </a>
+      </div>
+
+      {/* IMAGINE PROIECT */}
+      <div className="group relative aspect-4/3 overflow-hidden border border-[#c5a46d]/25 bg-[#111]">
+
+        <img
+          src="/images/03-selected-work-truck.png"
+          alt="MONARCH DIGITAL - Transport and logistics website project"
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+
+        <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/10 to-transparent" />
+
+        <div className="absolute inset-4 border border-white/10 transition duration-500 group-hover:border-[#c5a46d]/40" />
+
+        <div className="absolute bottom-8 left-8 right-8">
+          <p className="mb-3 text-[9px] font-bold tracking-[0.35em] text-[#c5a46d]">
+            SELECTED PROJECT
+          </p>
+
+          <h3 className="text-2xl font-light tracking-wide text-white md:text-3xl">
+            Transport & Logistics
+          </h3>
+
+          <p className="mt-2 text-xs tracking-wider text-white/55">
+            Digital presence. Professional identity.
+          </p>
         </div>
-      </section>
+
+      </div>
+    </div>
+  </div>
+</section>
+
 
       <section id="about" className="bg-[#101010] px-6 py-28 lg:px-10">
         <div className="mx-auto grid max-w-7xl gap-16 lg:grid-cols-2">
