@@ -124,102 +124,281 @@ export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const t = translations[language];
 
+const serviceImages = [
+  "/images/04-the-studio.png",
+  "/images/02-hero-devices.png",
+  "/images/05-contact-landmark.png",
+  "/images/03-selected-work-truck.png",
+  "/images/06-dark-gold-texture.png",
+  "/images/01-hero-office-dev.png",
+];
+
   return (
     <main className="min-h-screen bg-[#0b0b0b] text-[#eeeae2] selection:bg-[#c5a46d] selection:text-black">
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0b0b0b]/95 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-10">
-          <a href="#home" className="group flex items-center gap-3">
-            <span className="text-4xl text-[#c5a46d]">♛</span>
-            <span className="flex flex-col leading-none">
-              <span className="text-xl font-semibold tracking-[0.17em]">MONARCH</span>
-              <span className="mt-1 text-[10px] tracking-[0.55em] text-[#c5a46d]">DIGITAL</span>
-            </span>
-          </a>
+      
+<header className="sticky top-0 z-50 border-b border-white/10 bg-[#0b0b0b]/95 backdrop-blur-xl">
 
-          <nav className="hidden items-center gap-8 lg:flex">
-            {t.nav.map((item, i) => (
-              <a key={item} href={["#home", "#services", "#portfolio", "#about", "#contact"][i]}
-                className="text-xs tracking-widest text-white/65 transition hover:text-[#c5a46d]">
-                {item}
-              </a>
-            ))}
-          </nav>
+  {/* BARA PRINCIPALA */}
+  <div className="mx-auto flex w-full items-center justify-between px-6 py-3 lg:px-10">
 
-          <div className="flex items-center gap-4">
-            <div className="flex gap-2 text-xs font-semibold tracking-widest">
-              {(["EN", "DE", "RO"] as const).map((lang) => (
-                <button key={lang} onClick={() => setLanguage(lang)}
-                  className={`transition ${language === lang ? "text-[#c5a46d]" : "text-white/35 hover:text-white"}`}>
-                  {lang}
-                </button>
-              ))}
-            </div>
-            <button onClick={() => setMenuOpen(!menuOpen)} className="text-2xl text-[#c5a46d] lg:hidden" aria-label="Toggle menu">
-              {menuOpen ? "×" : "☰"}
-            </button>
-          </div>
+    {/* LOGO STANGA */}
+    <a href="#home" onClick={() => setMenuOpen(false)} className="group flex items-center gap-1">
+      <span className="text-4xl text-[#c5a46d] transition duration-300 group-hover:scale-110">
+        ♛
+      </span>
+      <span className="flex flex-col leading-none">
+        <span className="text-xl font-semibold tracking-[0.17em]">
+          MONARCH
+        </span>
+        <span className="mt-1 text-[10px] tracking-[0.55em] text-[#c5a46d]">
+          DIGITAL
+        </span>
+      </span>
+    </a>
+
+    {/* LIMBA + BUTON MENIU DREAPTA */}
+    <div className="flex items-center gap-6">
+
+      <div className="flex gap-2 text-xs font-semibold tracking-widest">
+        {(["EN", "DE", "RO"] as const).map((lang) => (
+          <button
+            key={lang}
+            type="button"
+            onClick={() => setLanguage(lang)}
+            className={`transition ${
+              language === lang
+                ? "text-[#c5a46d]"
+                : "text-white/35 hover:text-white"
+            }`}
+          >
+            {lang}
+          </button>
+        ))}
+      </div>
+
+      <button
+        type="button"
+        onClick={() => setMenuOpen(!menuOpen)}
+        aria-label={menuOpen ? "Close menu" : "Open menu"}
+        aria-expanded={menuOpen}
+        aria-controls="monarch-menu"
+        className="flex h-11 w-11 items-center justify-center border border-[#c5a46d]/40 text-2xl text-[#c5a46d] transition duration-300 hover:bg-[#c5a46d] hover:text-black"
+      >
+        <span className="transition-transform duration-300">
+          {menuOpen ? "×" : "☰"}
+        </span>
+      </button>
+
+    </div>
+  </div>
+
+ 
+{/* MENIU DESCHIS */}
+<div
+  id="monarch-menu"
+  className={`absolute right-6 top-full z-50 grid w-[calc(100%-3rem)] max-w-sm transition-all duration-500 ease-in-out lg:right-10 ${
+    menuOpen
+      ? "grid-rows-[1fr] opacity-100"
+      : "grid-rows-[0fr] opacity-0"
+  }`}
+>
+  <div className="overflow-hidden">
+    <nav className="ml-auto w-full max-w-sm border border-white/10 bg-[#101010] shadow-2xl">
+      <div className="px-6 py-6">
+
+        <p className="mb-6 text-[9px] font-bold tracking-[0.4em] text-[#c5a46d]">
+          MONARCH DIGITAL — NAVIGATION
+        </p>
+
+        <div className="flex flex-col">
+          {t.nav.map((item, i) => (
+  <a
+    key={item}
+    href={["#home", "#services", "#portfolio", "#about", "#contact"][i]}
+    onClick={() => setMenuOpen(false)}
+    className="group flex items-center justify-between border-b border-white/10 py-5 transition hover:border-[#c5a46d]/50"
+  >
+    <span className="flex items-center gap-6">
+      <span className="text-xs tracking-widest text-[#c5a46d]/60">
+        0{i + 1}
+      </span>
+
+      <span className="text-lg font-light text-white/75 transition group-hover:translate-x-2 group-hover:text-[#c5a46d]">
+        {item}
+      </span>
+    </span>
+
+    <span className="text-[#c5a46d] opacity-0 transition group-hover:opacity-100">
+      →
+    </span>
+  </a>
+))}
         </div>
 
-        {menuOpen && (
-          <nav className="flex flex-col gap-5 border-t border-white/10 px-7 py-6 lg:hidden">
-            {t.nav.map((item, i) => (
-              <a key={item} href={["#home", "#services", "#portfolio", "#about", "#contact"][i]}
-                onClick={() => setMenuOpen(false)} className="text-sm tracking-widest text-white/75">
-                {item}
-              </a>
-            ))}
-          </nav>
-        )}
-      </header>
-
-      <section id="home" className="relative flex min-h-[720px] items-center overflow-hidden px-6 py-28 lg:min-h-[790px] lg:px-10">
-        <div className="absolute right-[-130px] top-16 h-[550px] w-[550px] rounded-full border border-[#c5a46d]/10" />
-        <div className="absolute right-[-40px] top-28 h-[370px] w-[370px] rounded-full border border-[#c5a46d]/15" />
-        <div className="absolute right-20 top-48 hidden text-[260px] text-[#c5a46d]/[0.045] lg:block">♛</div>
-        <div className="relative z-10 mx-auto w-full max-w-7xl">
-          <div className="max-w-4xl">
-            <div className="mb-9 flex items-center gap-4">
-              <span className="h-px w-12 bg-[#c5a46d]" />
-              <span className="text-[10px] font-semibold tracking-[0.35em] text-[#c5a46d]">{t.tag}</span>
-            </div>
-            <h1 className="text-5xl font-light leading-[1.13] tracking-tight sm:text-6xl md:text-7xl lg:text-[88px]">
-              {t.hero1}<br />
-              <span className="font-medium text-[#c5a46d]">{t.hero2}</span>
-            </h1>
-            <p className="mt-9 max-w-xl text-base leading-8 text-white/55 md:text-lg">{t.intro}</p>
-            <div className="mt-12 flex flex-wrap gap-4">
-              <a href="#services" className="bg-[#c5a46d] px-8 py-4 text-[10px] font-bold tracking-[0.18em] text-black transition hover:bg-[#e0c18c]">{t.explore} ↗</a>
-              <a href="#contact" className="border border-white/20 px-8 py-4 text-[10px] font-bold tracking-[0.18em] transition hover:border-[#c5a46d] hover:text-[#c5a46d]">{t.contact}</a>
-            </div>
-          </div>
-          <div className="mt-24 flex items-center gap-4 text-[9px] tracking-[0.3em] text-white/30">
-            <span className="h-8 w-px bg-[#c5a46d]" />
-            {t.scroll}
-          </div>
+        <div className="mt-7 flex items-center justify-between">
+          <span className="text-[9px] tracking-[0.3em] text-white/25">
+            YOUR VISION. OUR DIGITAL CRAFT.
+          </span>
+          <span className="text-2xl text-[#c5a46d]">♛</span>
         </div>
-      </section>
 
-      <section id="services" className="border-y border-white/10 bg-[#101010] px-6 py-28 lg:px-10">
-        <div className="mx-auto max-w-7xl">
-          <div className="mb-16 max-w-2xl">
-            <p className="mb-5 text-[10px] font-bold tracking-[0.35em] text-[#c5a46d]">{t.label}</p>
-            <h2 className="text-4xl font-light leading-tight md:text-5xl">{t.servicesTitle}</h2>
-            <p className="mt-6 leading-8 text-white/45">{t.servicesIntro}</p>
+      </div>
+    </nav>
+  </div>
+</div>
+
+
+</header>
+
+
+      
+<section id="home" className="relative flex min-h-720px items-center overflow-hidden px-6 py-28 lg:min-h-790px lg:px-10">
+
+ {/* IMAGINE DE FUNDAL */}
+<div className="absolute inset-0 z-0">
+  <img
+    src="/images/07-hero-office-wide.png"
+    alt="MONARCH DIGITAL premium digital studio"
+    className="h-full w-full object-cover object-center"
+  />
+
+  {/* Gradient mult mai discret */}
+  <div className="absolute inset-0 bg-linear-to-r from-black/5 via-black/10 to-[#080808]/75" />
+
+  {/* Întunecare subtilă pentru contrast */}
+  <div className="absolute inset-0 bg-black/5" />
+</div>
+
+ {/* DETALII DECORATIVE */}
+<div className="absolute right--130px top-16 h-550px w-550px rounded-full border border-[#c5a46d]/10" />
+<div className="absolute right--40px top-28 h-370px w-370px rounded-full border border-[#c5a46d]/15" />
+<div className="absolute right-20 top-48 hidden text-260px text-[#c5a46d]/0.045 lg:block">♛</div>
+
+{/* TEXT HERO */}
+<div className="relative z-10 mx-auto w-full max-w-7xl">
+  <div className="max-w-3xl -translate-y-8 lg:-translate-y-12">
+
+    <div className="monarch-fade-up monarch-delay-1 mb-6 flex items-center gap-4">
+      <span className="h-px w-12 bg-[#c5a46d]" />
+      <span className="text-[10px] font-semibold tracking-[0.35em] text-[#c5a46d]">
+        {t.tag}
+      </span>
+    </div>
+
+    <h1 className="monarch-slide-up text-5xl font-light leading-[1.05] tracking-[-0.04em] sm:text-6xl md:text-7xl lg:text-[76px]">
+      {t.hero1}<br />
+      <span className="font-medium text-[#c5a46d]">
+        {t.hero2}
+      </span>
+    </h1>
+
+    <p className="monarch-fade-up monarch-delay-3 mt-6 max-w-lg text-base leading-7 text-white/70 md:text-lg">
+      {t.intro}
+    </p>
+
+    <div className="monarch-fade-up monarch-delay-4 mt-8 flex flex-wrap gap-3">
+      <a
+        href="#services"
+        className="bg-[#c5a46d] px-7 py-4 text-[10px] font-bold tracking-[0.16em] text-black transition hover:bg-[#e0c18c]"
+      >
+        {t.explore} ↗
+      </a>
+
+      <a
+        href="#contact"
+        className="border border-white/30 px-7 py-4 text-[10px] font-bold tracking-[0.16em] transition hover:border-[#c5a46d] hover:text-[#c5a46d]"
+      >
+        {t.contact}
+      </a>
+    </div>
+
+  </div>
+
+  <div className="monarch-fade-up monarch-delay-5 mt-16 flex items-center gap-4 text-[9px] tracking-[0.3em] text-white/40">
+    <span className="h-8 w-px bg-[#c5a46d]" />
+    {t.scroll}
+  </div>
+</div>
+</section>
+     <section
+  id="services"
+  className="border-y border-white/10 bg-[#080808] px-6 py-20 lg:px-10 lg:py-24"
+>
+  <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[0.85fr_2fr] lg:gap-16">
+
+    {/* PARTEA STANGA */}
+    <div className="max-w-md">
+
+      <p className="mb-5 text-[10px] font-bold tracking-[0.35em] text-[#c5a46d]">
+        {t.label}
+      </p>
+
+      <h2 className="text-4xl font-light leading-[1.12] tracking-tight md:text-5xl">
+        Digital solutions.
+        <span className="block font-medium text-[#c5a46d]">
+          Built around you.
+        </span>
+      </h2>
+
+      <p className="mt-6 max-w-sm text-sm leading-7 text-white/65">
+        {t.servicesIntro}
+      </p>
+
+      <a
+        href="#contact"
+        className="mt-8 inline-flex items-center gap-3 bg-[#c5a46d] px-6 py-3 text-[10px] font-bold tracking-[0.12em] text-black transition duration-300 hover:bg-[#e0c18c]"
+      >
+        {t.explore} →
+      </a>
+
+    </div>
+
+    {/* PARTEA DREAPTA - GRID SERVICII */}
+    <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+
+      {t.services.map((service, i) => (
+        <article
+          key={service[0]}
+          className="group relative min-h-145px overflow-hidden rounded-md border border-white/15 bg-[#111111] p-5 transition-all duration-300 hover:border-[#c5a46d]/60 hover:bg-[#171613]"
+        >
+
+          {/* LUMINA DISCRETA */}
+          <div className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-#c5a46d/0.04 blur-2xl transition duration-500 group-hover:bg-[#c5a46d]/10" />
+
+          <div className="relative flex h-full gap-4">
+
+            {/* ICON */}
+            <div className="flex w-10 shrink-0 items-start justify-center pt-1 text-3xl text-[#c5a46d] transition-transform duration-300 group-hover:scale-110">
+              {serviceIcons[i]}
+            </div>
+
+            {/* TEXT */}
+            <div className="min-w-0 flex-1">
+
+              <div className="mb-2 flex items-center justify-between">
+                <span className="text-xs font-semibold tracking-wider text-[#c5a46d]">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+              </div>
+
+              <h3 className="mb-2 text-sm font-semibold leading-snug text-white">
+                {service[1]}
+              </h3>
+
+              <p className="text-[11px] leading-[1.6] text-white/50">
+                {service[2]}
+              </p>
+
+            </div>
           </div>
-          <div className="grid gap-px overflow-hidden border border-white/10 bg-white/10 md:grid-cols-2 xl:grid-cols-3">
-            {t.services.map((service, i) => (
-              <article key={service[0]} className="group min-h-[270px] bg-[#101010] p-8 transition duration-300 hover:bg-[#171613] md:p-10">
-                <div className="mb-12 flex items-center justify-between">
-                  <span className="text-xs tracking-widest text-[#c5a46d]">{service[0]}</span>
-                  <span className="text-3xl text-[#c5a46d]/70 transition group-hover:scale-110">{serviceIcons[i]}</span>
-                </div>
-                <h3 className="mb-4 text-xl font-medium">{service[1]}</h3>
-                <p className="text-sm leading-7 text-white/45">{service[2]}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+
+        </article>
+      ))}
+
+    </div>
+
+  </div>
+</section>
 
       <section id="portfolio" className="px-6 py-28 lg:px-10">
         <div className="mx-auto max-w-7xl">
@@ -230,7 +409,7 @@ export default function Home() {
               <p className="mt-7 max-w-lg text-sm leading-8 text-white/50">{t.portfolioText}</p>
               <a href="#contact" className="mt-9 inline-flex border-b border-[#c5a46d] pb-3 text-[10px] font-bold tracking-[0.2em] text-[#c5a46d] transition hover:text-white">{t.portfolioButton} ↗</a>
             </div>
-            <div className="relative flex min-h-[340px] items-center justify-center overflow-hidden border border-[#c5a46d]/20 bg-gradient-to-br from-[#1c1a16] to-[#0b0b0b] p-10">
+            <div className="relative flex min-h-340px items-center justify-center overflow-hidden border border-[#c5a46d]/20 bg-linear-to-br from-[#1c1a16] to-[#0b0b0b] p-10">
               <div className="absolute inset-5 border border-[#c5a46d]/10" />
               <div className="relative text-center">
                 <span className="text-6xl text-[#c5a46d]">♛</span>
@@ -263,7 +442,7 @@ export default function Home() {
       </section>
 
       <section id="contact" className="relative overflow-hidden px-6 py-32 text-center lg:px-10">
-        <div className="absolute left-1/2 top-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#c5a46d]/10" />
+        <div className="absolute left-1/2 top-1/2 h-500px w-500px -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#c5a46d]/10" />
         <div className="relative mx-auto max-w-3xl">
           <p className="mb-6 text-[10px] font-bold tracking-[0.35em] text-[#c5a46d]">{t.contactLabel}</p>
           <h2 className="text-4xl font-light md:text-6xl">{t.contactTitle}</h2>

@@ -1,3 +1,4 @@
+
 @import "tailwindcss";
 
 :root {
@@ -23,4 +24,67 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* MONARCH DIGITAL - HERO TITLE SLIDE UP */
+
+@keyframes monarchSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(45px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.monarch-slide-up {
+  opacity: 0;
+  animation: monarchSlideUp 1.4s ease-out 0.8s both;
+}
+
+/* MONARCH DIGITAL - HERO ELEMENT ANIMATIONS */
+
+@keyframes monarchFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.monarch-fade-up {
+  opacity: 0;
+  animation: monarchFadeUp 1.2s ease-out both;
+}
+
+.monarch-delay-1 {
+  animation-delay: 0.2s;
+}
+
+.monarch-delay-3 {
+  animation-delay: 1.5s;
+}
+
+.monarch-delay-4 {
+  animation-delay: 1.9s;
+}
+
+.monarch-delay-5 {
+  animation-delay: 2.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .monarch-fade-up,
+  .monarch-slide-up {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
 }
