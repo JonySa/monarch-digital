@@ -28,6 +28,9 @@ const translations = {
     portfolioTitle: "Built with purpose.",
     portfolioText: "Every project starts with understanding the business behind it. Our portfolio showcases real work and practical digital solutions.",
     portfolioButton: "DISCUSS YOUR PROJECT",
+    selectedProject: "SELECTED PROJECT",
+projectTitle: "Transport & Logistics",
+projectSubtitle: "Digital presence. Professional identity.",
     aboutLabel: "THE STUDIO",
     aboutTitle: "Technology meets ambition.",
     aboutText: "MONARCH DIGITAL is an independent digital studio focused on building professional websites and helping businesses establish a stronger online presence.",
@@ -65,6 +68,9 @@ const translations = {
     portfolioTitle: "Mit Konzept entwickelt.",
     portfolioText: "Jedes Projekt beginnt mit dem Verständnis für das Unternehmen dahinter. Unser Portfolio zeigt echte Arbeit und praktische digitale Lösungen.",
     portfolioButton: "PROJEKT BESPRECHEN",
+    selectedProject: "AUSGEWÄHLTES PROJEKT",
+projectTitle: "Transport & Logistik",
+projectSubtitle: "Digitale Präsenz. Professionelle Identität.",
     aboutLabel: "DAS STUDIO",
     aboutTitle: "Technologie trifft Ambition.",
     aboutText: "MONARCH DIGITAL ist ein unabhängiges Digitalstudio mit Fokus auf professionelle Websites und eine stärkere Online-Präsenz für Unternehmen.",
@@ -102,6 +108,9 @@ const translations = {
     portfolioTitle: "Construite cu un scop.",
     portfolioText: "Fiecare proiect începe prin înțelegerea afacerii. Portofoliul nostru va prezenta proiecte reale și soluții digitale practice.",
     portfolioButton: "DISCUTĂM PROIECTUL TĂU",
+    selectedProject: "PROIECT SELECTAT",
+    projectTitle: "Transport & Logistică",
+    projectSubtitle: "Prezență digitală. Identitate profesională.",
     aboutLabel: "STUDIOUL",
     aboutTitle: "Tehnologia întâlnește ambiția.",
     aboutText: "MONARCH DIGITAL este un studio digital independent, axat pe crearea de website-uri profesionale și dezvoltarea prezenței online a afacerilor.",
@@ -114,8 +123,49 @@ const translations = {
     footer: "Studio digital independent.",
     rights: "Toate drepturile rezervate.",
     back: "ÎNAPOI SUS"
+  },
+  FR: {
+    nav: ["Accueil", "Services", "Portfolio", "À propos", "Contact"],
+    tag: "STUDIO DIGITAL INDÉPENDANT",
+    hero1: "Votre vision.",
+    hero2: "Notre savoir-faire numérique.",
+    intro: "Nous créons des expériences numériques performantes qui permettent aux entreprises de se démarquer, d'être découvertes et de se développer.",
+    explore: "DÉCOUVRIR NOS SERVICES",
+    contact: "DÉMARRER UN PROJET",
+    scroll: "DÉCOUVRIR",
+    label: "NOS SERVICES",
+    servicesTitle: "Des solutions numériques. Pensées pour vous.",
+    servicesIntro: "De la première idée à une présence en ligne complète, nous prenons soin de chaque détail.",
+    services: [
+      ["01", "Création de sites web", "Des sites web modernes et responsives, conçus de zéro pour représenter votre entreprise avec professionnalisme.", "↗"],
+      ["02", "Visibilité Google & SEO", "Indexation Google, configuration de Search Console et optimisation pour les moteurs de recherche.", "⌕"],
+      ["03", "Google Business & Maps", "Création et optimisation de profils d'entreprise et présence sur Google Maps.", "◎"],
+      ["04", "Sites web spécialisés", "Des plateformes personnalisées pour le transport, la logistique, les services professionnels et les entreprises locales.", "◇"],
+      ["05", "Déploiement & Hébergement", "Workflows GitHub, déploiement sur Vercel, configuration de domaines et maintenance de sites web.", "⌘"],
+      ["06", "Conseil numérique", "Un accompagnement technique pour transformer vos objectifs commerciaux en solutions numériques efficaces.", "✳"]
+    ],
+    portfolioLabel: "PROJETS SÉLECTIONNÉS",
+    portfolioTitle: "Créés avec une vision.",
+    portfolioText: "Chaque projet commence par la compréhension de l'entreprise qui le porte. Notre portfolio présente des réalisations concrètes et des solutions numériques pratiques.",
+    portfolioButton: "PARLONS DE VOTRE PROJET",
+    selectedProject: "PROJET SÉLECTIONNÉ",
+projectTitle: "Transport & Logistique",
+projectSubtitle: "Présence numérique. Identité professionnelle.",
+    aboutLabel: "LE STUDIO",
+    aboutTitle: "La technologie au service de l'ambition.",
+    aboutText: "MONARCH DIGITAL est un studio numérique indépendant spécialisé dans la création de sites web professionnels et le développement de la présence en ligne des entreprises.",
+    aboutText2: "Nous associons des outils de développement modernes à une approche concrète : de la première ligne de code à la mise en ligne et à la visibilité sur Google.",
+    tools: "NOS TECHNOLOGIES",
+    contactLabel: "TRAVAILLONS ENSEMBLE",
+    contactTitle: "Vous avez un projet en tête ?",
+    contactText: "Transformons votre idée en une expérience numérique professionnelle. Contactez-nous et expliquez-nous vos besoins.",
+    contactButton: "CONTACTEZ-NOUS",
+    footer: "Studio numérique indépendant.",
+    rights: "Tous droits réservés.",
+    back: "RETOUR EN HAUT"
   }
 };
+
 
 
 const serviceIcons = [
@@ -154,7 +204,7 @@ const serviceIcons = [
 ];
 
 export default function Home() {
-  const [language, setLanguage] = useState<"EN" | "DE" | "RO">("EN");
+  const [language, setLanguage] = useState<"EN" | "DE" | "RO" | "FR">("EN");
   const [menuOpen, setMenuOpen] = useState(false);
   const t = translations[language];
 
@@ -194,7 +244,7 @@ const serviceImages = [
     <div className="flex items-center gap-3 sm:gap-6">
 
       <div className="flex gap-2 text-xs font-semibold tracking-widest">
-        {(["EN", "DE", "RO"] as const).map((lang) => (
+        {(["EN", "DE", "RO", "FR"] as const).map((lang) => (
           <button
             key={lang}
             type="button"
@@ -369,11 +419,8 @@ const serviceImages = [
       </p>
 
       <h2 className="text-4xl font-light leading-[1.12] tracking-tight md:text-5xl">
-        Digital solutions.
-        <span className="block font-medium text-[#c5a46d]">
-          Built around you.
-        </span>
-      </h2>
+  {t.servicesTitle}
+</h2>
 
       <p className="mt-6 max-w-sm text-sm leading-7 text-white/65">
         {t.servicesIntro}
@@ -460,34 +507,62 @@ const serviceImages = [
         >
           {t.portfolioButton} ↗
         </a>
+        
       </div>
 
-      {/* IMAGINE PROIECT */}
-      <div className="group relative aspect-4/3 overflow-hidden border border-[#c5a46d]/25 bg-[#111]">
+      
 
-        <img
-          src="/images/03-selected-work-truck.png"
-          alt="MONARCH DIGITAL - Transport and logistics website project"
-          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-        />
+{/* TTOM MOBILE WEBSITE SHOWCASE */}
+<div className="group relative flex min-h-[400px] items-center justify-center overflow-hidden rounded-md border border-[#c5a46d]/25 bg-[#0d0d0d]">
 
-        <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/10 to-transparent" />
+  {/* GOLDEN BACKGROUND GLOW */}
+  <div className="pointer-events-none absolute h-72 w-72 rounded-full bg-[#c5a46d]/10 blur-[100px]" />
 
-        <div className="absolute inset-4 border border-white/10 transition duration-500 group-hover:border-[#c5a46d]/40" />
+  <div className="pointer-events-none absolute inset-5 border border-white/5" />
 
-        <div className="absolute bottom-8 left-8 right-8">
-          <p className="mb-3 text-[9px] font-bold tracking-[0.35em] text-[#c5a46d]">
-            SELECTED PROJECT
-          </p>
+  {/* PROJECT LABEL */}
+  <div className="absolute left-8 top-8 z-10">
+    <p className="text-[9px] font-bold tracking-[0.35em] text-[#c5a46d]">
+      {t.selectedProject}
+    </p>
+    <p className="mt-2 text-xs tracking-widest text-white/50">
+      TTOM INNSBRUCK
+    </p>
+  </div>
 
-          <h3 className="text-2xl font-light tracking-wide text-white md:text-3xl">
-            Transport & Logistics
-          </h3>
+  {/* SMARTPHONE */}
+  <a
+    href="https://ttransport.at/"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Visit TTOM Innsbruck website"
+    className="relative z-10 mt-10 block w-[145px] overflow-hidden rounded-[2rem] border-[5px] border-[#292929] bg-black shadow-[0_25px_70px_rgba(0,0,0,0.8)] transition duration-700 group-hover:-translate-y-2 group-hover:scale-[1.03] sm:w-[165px]"
+  >
+    <div className="relative aspect-[9/19] overflow-hidden rounded-[1.5rem] bg-black">
+      <img
+        src="/images/ttom-mobile-portfolio.webp"
+        alt="TTOM Innsbruck mobile website designed by MONARCH DIGITAL"
+        className="h-full w-full object-cover object-top"
+      />
+    </div>
 
-          <p className="mt-2 text-xs tracking-wider text-white/55">
-            Digital presence. Professional identity.
-          </p>
-        </div>
+    <div className="pointer-events-none absolute -right-[6px] top-24 h-12 w-[3px] rounded-full bg-[#555]" />
+  </a>
+
+  {/* BOTTOM PROJECT DESCRIPTION */}
+  <div className="absolute bottom-7 left-8 right-8 flex items-center justify-between">
+    <div>
+      <p className="text-xs font-medium text-white">
+        {t.projectTitle}
+      </p>
+      <p className="mt-1 text-[9px] tracking-wider text-white/45">
+        {t.projectSubtitle}
+      </p>
+    </div>
+    <span className="text-xl text-[#c5a46d]">↗</span>
+  </div>
+
+
 
       </div>
     </div>
@@ -495,35 +570,206 @@ const serviceImages = [
 </section>
 
 
-      <section id="about" className="bg-[#101010] px-6 py-28 lg:px-10">
-        <div className="mx-auto grid max-w-7xl gap-16 lg:grid-cols-2">
-          <div>
-            <p className="mb-5 text-[10px] font-bold tracking-[0.35em] text-[#c5a46d]">{t.aboutLabel}</p>
-            <h2 className="text-4xl font-light leading-tight md:text-5xl">{t.aboutTitle}</h2>
-          </div>
-          <div>
-            <p className="text-base leading-8 text-white/65">{t.aboutText}</p>
-            <p className="mt-5 text-sm leading-8 text-white/40">{t.aboutText2}</p>
-            <p className="mb-6 mt-12 text-[10px] font-bold tracking-[0.3em] text-[#c5a46d]">{t.tools}</p>
-            <div className="flex flex-wrap gap-3">
-              {["Next.js", "React", "TypeScript", "Tailwind CSS", "VS Code", "GitHub", "Vercel", "Google"].map(tool => (
-                <span key={tool} className="border border-white/10 px-4 py-3 text-xs text-white/65">{tool}</span>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+      
+<section id="about" className="relative overflow-hidden bg-[#101010] px-6 py-24 lg:px-10 lg:py-32">
+  <div className="pointer-events-none absolute -right-40 top-20 h-96 w-96 rounded-full bg-[#c5a46d]/5 blur-[120px]" />
 
-      <section id="contact" className="relative overflow-hidden px-6 py-32 text-center lg:px-10">
-        <div className="absolute left-1/2 top-1/2 h-500px w-500px -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#c5a46d]/10" />
-        <div className="relative mx-auto max-w-3xl">
-          <p className="mb-6 text-[10px] font-bold tracking-[0.35em] text-[#c5a46d]">{t.contactLabel}</p>
-          <h2 className="text-4xl font-light md:text-6xl">{t.contactTitle}</h2>
-          <p className="mx-auto mt-7 max-w-xl text-sm leading-8 text-white/45">{t.contactText}</p>
-          <p className="mt-8 text-xs tracking-widest text-[#c5a46d]">CONTACT DETAILS COMING SOON</p>
-          <a href="#home" className="mt-8 inline-flex border border-[#c5a46d]/60 px-9 py-4 text-[10px] font-bold tracking-[0.2em] text-[#c5a46d] transition hover:bg-[#c5a46d] hover:text-black">{t.contactButton} ↗</a>
+  <div className="relative mx-auto max-w-7xl">
+
+    {/* ABOUT INTRO */}
+    <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
+      <div>
+        <p className="mb-5 text-[10px] font-bold tracking-[0.35em] text-[#c5a46d]">
+          {t.aboutLabel}
+        </p>
+
+        <h2 className="max-w-xl text-4xl font-light leading-tight tracking-tight md:text-5xl">
+          {t.aboutTitle}
+        </h2>
+
+        <div className="mt-8 h-px w-20 bg-[#c5a46d]/60" />
+      </div>
+
+      <div>
+        <p className="text-base leading-8 text-white/70">
+          {t.aboutText}
+        </p>
+
+        <p className="mt-5 text-sm leading-8 text-white/45">
+          {t.aboutText2}
+        </p>
+      </div>
+    </div>
+
+    {/* TECHNOLOGIES */}
+    <div className="mt-24">
+      <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="mb-3 text-[10px] font-bold tracking-[0.3em] text-[#c5a46d]">
+            {t.tools}
+          </p>
+          <h3 className="text-2xl font-light tracking-wide text-white md:text-3xl">
+            Technologies & Platforms
+          </h3>
         </div>
-      </section>
+
+        <p className="max-w-xs text-xs leading-6 text-white/40">
+          The tools behind every project, from development to launch.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7">
+
+        {[
+          { name: "HTML5", logo: "html5", color: "E34F26" },
+          { name: "CSS3", logo: "css", color: "1572B6" },
+          { name: "JavaScript", logo: "javascript", color: "F7DF1E" },
+          { name: "TypeScript", logo: "typescript", color: "3178C6" },
+          { name: "React", logo: "react", color: "61DAFB" },
+          { name: "Next.js", logo: "nextdotjs", color: "FFFFFF" },
+          { name: "Tailwind CSS", logo: "tailwindcss", color: "06B6D4" },
+          { name: "Google Maps", logo: "googlemaps", color: "4285F4" },
+          { name: "Google Search Console", logo: "googlesearchconsole", color: "4285F4" },
+          { name: "Google Business Profile", logo: "google", color: "FFFFFF" },
+          { name: "Git", logo: "git", color: "F05032" },
+          { name: "GitHub", logo: "github", color: "FFFFFF" },
+          { name: "Vercel", logo: "vercel", color: "FFFFFF" },
+         { name: "VS Code", logo: "vscode", color: "007ACC", customLogo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg" },
+        ].map((tool) => (
+          <div
+            key={tool.name}
+            className="group flex min-h-[112px] flex-col items-center justify-center gap-3 border border-white/[0.07] bg-white/[0.02] px-3 py-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#c5a46d]/40 hover:bg-[#c5a46d]/[0.04]"
+          >
+            <img
+              src={tool.customLogo || `https://cdn.simpleicons.org/${tool.logo}/${tool.color}`}
+              alt={`${tool.name} logo`}
+              loading="lazy"
+              className="h-7 w-7 object-contain opacity-75 transition duration-300 group-hover:opacity-100"
+            />
+
+            <span className="text-center text-[10px] tracking-wide text-white/55 transition-colors group-hover:text-white/90">
+              {tool.name}
+            </span>
+          </div>
+        ))}
+
+      </div>
+    </div>
+
+    {/* WHAT WE DELIVER */}
+    <div className="mt-20 border-t border-white/10 pt-12">
+      <p className="mb-8 text-[10px] font-bold tracking-[0.3em] text-[#c5a46d]">
+        FROM CONCEPT TO LAUNCH
+      </p>
+
+      <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        {[
+          {
+            number: "01",
+            title: "Web Development",
+            description: "Custom websites, responsive layouts and modern user experiences."
+          },
+          {
+            number: "02",
+            title: "Google Visibility",
+            description: "SEO foundations, Search Console and Google Business Profile setup."
+          },
+          {
+            number: "03",
+            title: "Deployment",
+            description: "Domain configuration, hosting, publishing and launch checks."
+          },
+          {
+            number: "04",
+            title: "Final Optimization",
+            description: "Mobile testing, performance checks, contact forms and final details."
+          },
+        ].map((item) => (
+          <div key={item.number} className="group">
+            <span className="text-xs tracking-widest text-[#c5a46d]">
+              {item.number}
+            </span>
+
+            <h4 className="mb-3 mt-4 text-base font-medium text-white/90">
+              {item.title}
+            </h4>
+
+            <p className="text-sm leading-7 text-white/40">
+              {item.description}
+            </p>
+
+            <div className="mt-6 h-px w-10 bg-[#c5a46d]/40 transition-all duration-300 group-hover:w-full" />
+          </div>
+        ))}
+      </div>
+    </div>
+
+  </div>
+</section>
+
+     
+<section id="contact" className="relative overflow-hidden px-6 py-32 text-center lg:px-10">
+  <div className="absolute left-1/2 top-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#c5a46d]/10" />
+
+  <div className="relative mx-auto max-w-3xl">
+    <p className="mb-6 text-[10px] font-bold tracking-[0.35em] text-[#c5a46d]">
+      {t.contactLabel}
+    </p>
+
+    <h2 className="text-4xl font-light md:text-6xl">
+      {t.contactTitle}
+    </h2>
+
+    <p className="mx-auto mt-7 max-w-xl text-sm leading-8 text-white/45">
+      {t.contactText}
+    </p>
+
+    <div className="mt-12 flex flex-col items-center justify-center gap-5 sm:flex-row">
+      
+<a
+  href="mailto:jony06037@gmail.com"
+  className="inline-flex w-full max-w-[280px] items-center justify-center gap-3 border border-[#c5a46d]/50 px-7 py-5 text-[10px] font-bold tracking-[0.18em] text-[#c5a46d] transition duration-300 hover:bg-[#c5a46d] hover:text-black"
+>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <rect x="3" y="5" width="18" height="14" rx="2" />
+    <path d="m3 7 9 6 9-6" />
+  </svg>
+  EMAIL US
+  <span>↗</span>
+</a>
+
+<a
+  href="https://wa.me/40793620876"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="inline-flex w-full max-w-[280px] items-center justify-center gap-3 border border-[#c5a46d]/50 px-7 py-5 text-[10px] font-bold tracking-[0.18em] text-[#c5a46d] transition duration-300 hover:bg-[#c5a46d] hover:text-black"
+>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="19"
+    height="19"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+  >
+    <path d="M20.52 3.48A11.82 11.82 0 0 0 12.08 0C5.5 0 .15 5.35.15 11.93c0 2.1.55 4.15 1.6 5.96L.05 24l6.27-1.64a11.9 11.9 0 0 0 5.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.93 0-3.18-1.24-6.17-3.49-8.42ZM12.09 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.72.98.99-3.63-.23-.37a9.85 9.85 0 0 1-1.51-5.26c0-5.46 4.44-9.9 9.9-9.9a9.82 9.82 0 0 1 7 2.9 9.82 9.82 0 0 1 2.9 7c0 5.46-4.44 9.9-9.92 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.51-1.79-1.69-2.09-.18-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.09 4.49.71.31 1.26.5 1.69.64.71.23 1.35.2 1.86.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35Z" />
+  </svg>
+  WHATSAPP
+  <span>↗</span>
+</a>
+
+    </div>
+  </div>
+</section>
 
       <footer className="border-t border-white/10 px-6 py-9 lg:px-10">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 text-center md:flex-row md:text-left">
