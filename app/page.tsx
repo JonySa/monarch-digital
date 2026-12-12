@@ -209,11 +209,11 @@ export default function Home() {
   const t = translations[language];
 
 const serviceImages = [
-  "/images/04-the-studio.png",
+  "/images/5.jpeg",
   "/images/02-hero-devices.png",
   "/images/05-contact-landmark.png",
   "/images/03-selected-work-truck.png",
-  "/images/06-dark-gold-texture.png",
+  "/images/6.jpeg",
   "/images/01-hero-office-dev.png",
 ];
 
@@ -540,7 +540,7 @@ const serviceImages = [
   >
     <div className="relative aspect-[9/19] overflow-hidden rounded-[1.5rem] bg-black">
       <img
-        src="/images/ttom-mobile-portfolio.webp"
+        src="/images/ttom-mobile-portfolio.png"
         alt="TTOM Innsbruck mobile website designed by MONARCH DIGITAL"
         className="h-full w-full object-cover object-top"
       />

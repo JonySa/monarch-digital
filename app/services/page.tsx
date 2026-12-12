@@ -53,7 +53,7 @@ const content = {
         subtitle: "From development to a live website.",
         description: "We take care of the technical steps required to publish your website. From source code management to deployment and domain configuration, we help bring your project online.",
         bullets: ["GitHub repository configuration", "Deployment with Vercel", "Custom domain connection", "HTTPS and deployment checks", "Ongoing updates and maintenance options"],
-        image: "/images/06-dark-gold-texture.png",
+        image: "/images/6.jpeg",
         alt: "Dark premium digital technology background"
       },
       {
@@ -61,7 +61,7 @@ const content = {
         subtitle: "Clear direction for your next digital step.",
         description: "Not sure where to start? We help you understand the available options, choose suitable technologies and turn your business goals into a practical digital plan.",
         bullets: ["Website and online presence guidance", "Technology and platform recommendations", "Digital project planning", "Practical technical explanations", "Guidance on improving existing websites"],
-        image: "/images/04-the-studio.png",
+        image: "/images/5.jpeg",
         alt: "Creative digital studio workspace"
       }
       ,
@@ -160,7 +160,7 @@ const content = {
         subtitle: "Von der Entwicklung bis zur veröffentlichten Website.",
         description: "Wir übernehmen die technischen Schritte zur Veröffentlichung Ihrer Website. Von der Verwaltung des Quellcodes bis zum Deployment und zur Domain-Konfiguration begleiten wir Ihr Projekt online.",
         bullets: ["Einrichtung eines GitHub-Repositories", "Veröffentlichung über Vercel", "Verbindung einer eigenen Domain", "HTTPS- und Deployment-Prüfungen", "Optionen für Updates und Wartung"],
-        image: "/images/06-dark-gold-texture.png",
+      image: "/images/6.jpeg",
         alt: "Dunkler, hochwertiger digitaler Technologiehintergrund"
       },
       {
@@ -168,7 +168,7 @@ const content = {
         subtitle: "Die richtige Orientierung für Ihren nächsten digitalen Schritt.",
         description: "Sie wissen noch nicht, wo Sie anfangen sollen? Wir helfen Ihnen, Möglichkeiten zu verstehen, passende Technologien auszuwählen und Ihre Geschäftsziele in einen praktischen digitalen Plan umzusetzen.",
         bullets: ["Beratung zu Website und Online-Präsenz", "Empfehlungen zu Technologien und Plattformen", "Planung digitaler Projekte", "Praktische technische Erklärungen", "Unterstützung bei der Verbesserung bestehender Websites"],
-        image: "/images/04-the-studio.png",
+       image: "/images/5.jpeg",
         alt: "Kreativer Arbeitsplatz eines Digitalstudios"
       }
 
@@ -267,7 +267,7 @@ const content = {
         subtitle: "De la dezvoltare la un website online.",
         description: "Ne ocupăm de pașii tehnici necesari publicării website-ului. De la gestionarea codului sursă până la publicare și configurarea domeniului, te ajutăm să îți aduci proiectul online.",
         bullets: ["Configurare repository GitHub", "Publicare website prin Vercel", "Conectarea domeniului propriu", "Verificări HTTPS și publicare", "Opțiuni pentru actualizări și mentenanță"],
-        image: "/images/06-dark-gold-texture.png",
+        image: "/images/6.jpeg",
         alt: "Fundal digital elegant, în tonuri închise și aurii"
       },
       {
@@ -275,7 +275,7 @@ const content = {
         subtitle: "Direcție clară pentru următorul pas digital.",
         description: "Nu știi de unde să începi? Te ajutăm să înțelegi opțiunile disponibile, să alegi tehnologiile potrivite și să transformi obiectivele afacerii într-un plan digital practic.",
         bullets: ["Îndrumare pentru website și prezența online", "Recomandări de tehnologii și platforme", "Planificarea proiectelor digitale", "Explicații tehnice practice", "Recomandări pentru îmbunătățirea website-urilor existente"],
-        image: "/images/04-the-studio.png",
+       image: "/images/5.jpeg",
         alt: "Spațiu creativ de lucru al unui studio digital"
       }
 
@@ -375,7 +375,7 @@ const content = {
         subtitle: "Du développement à la mise en ligne.",
         description: "Nous prenons en charge les étapes techniques nécessaires à la publication de votre site web. De la gestion du code source au déploiement et à la configuration du domaine, nous vous aidons à mettre votre projet en ligne.",
         bullets: ["Configuration du dépôt GitHub", "Publication du site avec Vercel", "Connexion de votre propre domaine", "Vérifications HTTPS et du déploiement", "Options de mises à jour et de maintenance"],
-        image: "/images/06-dark-gold-texture.png",
+       image: "/images/6.jpeg",
         alt: "Fond numérique élégant dans des tons sombres et dorés"
       },
       {
@@ -383,7 +383,7 @@ const content = {
         subtitle: "Une orientation claire pour votre prochain projet numérique.",
         description: "Vous ne savez pas par où commencer ? Nous vous aidons à comprendre les options disponibles, à choisir les technologies adaptées et à transformer vos objectifs commerciaux en un plan numérique concret.",
         bullets: ["Conseils pour votre site web et votre présence en ligne", "Recommandations de technologies et de plateformes", "Planification de projets numériques", "Explications techniques pratiques", "Conseils pour améliorer les sites web existants"],
-        image: "/images/04-the-studio.png",
+        image: "/images/5.jpeg",
         alt: "Espace de travail créatif d'un studio numérique"
       }
 
