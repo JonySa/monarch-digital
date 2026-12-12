@@ -65,8 +65,11 @@ twitter: {
     index: true,
     follow: true,
   },
-  verification: {
+ verification: {
   google: "8ySErRAw_YJD0vGiYB_DE4lO8IC8DUHNh3ETIppbSbA",
+  other: {
+    "websitelaunches-verification": "cb176640b22214749b25c5473f38618e",
+  },
 },
 };
 
