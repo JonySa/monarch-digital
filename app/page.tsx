@@ -253,7 +253,7 @@ const serviceImages = [
             className={`transition ${
               language === lang
                 ? "text-[#c5a46d]"
-                : "text-white/35 hover:text-white"
+                : "text-white/65 hover:text-white"
             }`}
           >
             {lang}
@@ -702,7 +702,7 @@ const serviceImages = [
               {item.title}
             </h4>
 
-            <p className="text-sm leading-7 text-white/40">
+            <p className="text-sm leading-7 text-white/65">
               {item.description}
             </p>
 
@@ -782,7 +782,7 @@ const serviceImages = [
       <footer className="border-t border-white/10 px-6 py-9 lg:px-10">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 text-center md:flex-row md:text-left">
           <a href="#home" className="text-sm font-semibold tracking-[0.2em]">MONARCH <span className="text-[#c5a46d]">DIGITAL</span></a>
-          <p className="text-xs text-white/35">© 2026 MONARCH DIGITAL. {t.rights}</p>
+          <p className="text-xs text-white/65">© 2026 MONARCH DIGITAL. {t.rights}</p>
           <a href="#home" className="text-[9px] tracking-[0.2em] text-[#c5a46d]">{t.back} ↑</a>
         </div>
       </footer>
