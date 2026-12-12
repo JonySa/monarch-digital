@@ -2,7 +2,7 @@
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://monarch-digital-delta.vercel.app";
+ const baseUrl = "https://monarch-digital.online";
 
   return [
     {

@@ -8,6 +8,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/api/"],
     },
-    sitemap: "https://monarch-digital-delta.vercel.app/sitemap.xml",
+    sitemap: "https://monarch-digital.online/sitemap.xml",
   };
 }

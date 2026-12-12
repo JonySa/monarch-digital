@@ -15,6 +15,7 @@ const geistMono = Geist_Mono({
 
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://monarch-digital.online"),
   
   title: {
     default: "MONARCH DIGITAL | Premium Web Design & Digital Solutions",
