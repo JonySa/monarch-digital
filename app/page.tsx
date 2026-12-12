@@ -2,6 +2,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 
 const translations = {
   EN: {
@@ -341,11 +342,15 @@ const serviceImages = [
 
  {/* IMAGINE DE FUNDAL */}
 <div className="absolute inset-0 z-0">
-  <img
-    src="/images/07-hero-office-wide.png"
-    alt="MONARCH DIGITAL premium digital studio"
-    className="h-full w-full object-cover object-center"
-  />
+  <Image
+  src="/images/07-hero-office-wide.png"
+  alt="MONARCH DIGITAL premium digital studio"
+  fill
+  preload
+  sizes="100vw"
+  quality={80}
+  className="object-cover object-center"
+/>
 
   {/* Gradient mult mai discret */}
   <div className="absolute inset-0 bg-linear-to-r from-black/5 via-black/10 to-[#080808]/75" />
@@ -538,13 +543,16 @@ const serviceImages = [
     aria-label="Visit TTOM Innsbruck website"
     className="relative z-10 mt-10 block w-[145px] overflow-hidden rounded-[2rem] border-[5px] border-[#292929] bg-black shadow-[0_25px_70px_rgba(0,0,0,0.8)] transition duration-700 group-hover:-translate-y-2 group-hover:scale-[1.03] sm:w-[165px]"
   >
-    <div className="relative aspect-[9/19] overflow-hidden rounded-[1.5rem] bg-black">
-      <img
-        src="/images/ttom-mobile-portfolio.png"
-        alt="TTOM Innsbruck mobile website designed by MONARCH DIGITAL"
-        className="h-full w-full object-cover object-top"
-      />
-    </div>
+   <div className="relative aspect-[9/19] overflow-hidden rounded-[1.5rem] bg-black">
+  <Image
+    src="/images/ttom-mobile-portfolio.png"
+    alt="TTOM Innsbruck mobile website designed by MONARCH DIGITAL"
+    fill
+    sizes="(max-width: 640px) 145px, 165px"
+    quality={80}
+    className="object-cover object-top"
+  />
+</div>
 
     <div className="pointer-events-none absolute -right-[6px] top-24 h-12 w-[3px] rounded-full bg-[#555]" />
   </a>
