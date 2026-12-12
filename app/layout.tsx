@@ -22,7 +22,8 @@ export const metadata: Metadata = {
     template: "%s | MONARCH DIGITAL",
   },
   description:
-    "MONARCH DIGITAL creates premium websites, digital experiences, SEO solutions and branding for businesses looking to grow online.",
+    
+  "MONARCH DIGITAL is an independent digital studio creating premium websites, SEO strategies, branding, logo design and digital solutions that help businesses build a stronger online presence.",
   applicationName: "MONARCH DIGITAL",
   keywords: [
     "MONARCH DIGITAL",
@@ -34,14 +35,32 @@ export const metadata: Metadata = {
     "branding",
     "business websites",
   ],
-  openGraph: {
-    title: "MONARCH DIGITAL | Premium Web Design & Digital Solutions",
-    description:
-      "Premium website development, SEO, branding and digital solutions for modern businesses.",
-    siteName: "MONARCH DIGITAL",
-    type: "website",
-    locale: "en_US",
-  },
+  
+openGraph: {
+  title: "MONARCH DIGITAL | Premium Web Design & Digital Solutions",
+  description:
+    "MONARCH DIGITAL is an independent digital studio creating premium websites, SEO strategies, branding, logo design and digital solutions that help businesses build a stronger online presence.",
+  siteName: "MONARCH DIGITAL",
+  type: "website",
+  locale: "en_US",
+  url: "https://monarch-digital.online",
+  images: [
+    {
+      url: "/images/og-monarch.png",
+      width: 1648,
+      height: 928,
+      alt: "MONARCH DIGITAL - Premium Digital Solutions",
+    },
+  ],
+},
+twitter: {
+  card: "summary_large_image",
+  title: "MONARCH DIGITAL | Premium Web Design & Digital Solutions",
+  description:
+    "Premium websites, SEO, branding and digital solutions for modern businesses.",
+  images: ["/images/og-monarch.png"],
+},
+
   robots: {
     index: true,
     follow: true,
