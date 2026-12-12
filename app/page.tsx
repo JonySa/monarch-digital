@@ -404,7 +404,7 @@ const serviceImages = [
 
   </div>
 
-  <div className="monarch-fade-up monarch-delay-5 mt-8 flex items-center gap-2 text-[9px] tracking-[0.3em] text-white/40">
+  <div className="monarch-fade-up monarch-delay-5 mt-8 flex items-center gap-2 text-[9px] tracking-[0.3em] text-white/65">
     <span className="h-8 w-px bg-[#c5a46d]" />
     {t.scroll}
   </div>
