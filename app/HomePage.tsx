@@ -791,7 +791,7 @@ const serviceImages = [
     <div className="mt-12 flex flex-col items-center justify-center gap-5 sm:flex-row">
       
 <a
-  href="mailto:jony06037@gmail.com"
+  href="mailto:monarchdigital.contact@gmail.com"
   className="inline-flex w-full max-w-[280px] items-center justify-center gap-3 border border-[#c5a46d]/50 px-7 py-5 text-[10px] font-bold tracking-[0.18em] text-[#c5a46d] transition duration-300 hover:bg-[#c5a46d] hover:text-black"
 >
   <svg
