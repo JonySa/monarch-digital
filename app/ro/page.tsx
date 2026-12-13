@@ -3,8 +3,10 @@ import { HomePage } from "../HomePage";
 
 export const metadata: Metadata = {
   title: "Web Design și Soluții Digitale pentru Afaceri",
-  description:
-    "MONARCH DIGITAL creează website-uri premium, strategii SEO, branding și soluții digitale pentru afaceri din Europa și din întreaga lume.",
+  
+description:
+  "MONARCH DIGITAL oferă servicii de web design, creare website-uri profesionale, SEO și branding pentru afaceri din România și internațional.",
+
   alternates: {
     canonical: "https://monarch-digital.online/ro",
     languages: {

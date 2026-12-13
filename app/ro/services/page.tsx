@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { ServicesContent } from "../../services/ServicesContent";
 
 export const metadata: Metadata = {
-  title: "Web Design, SEO și Servicii Digitale",
-  description:
-    "Descoperă serviciile MONARCH DIGITAL: dezvoltare website-uri, SEO, Google Business, branding și soluții digitale personalizate.",
+  
+title: "Creare Site Web, Web Design și SEO",
+description:
+  "MONARCH DIGITAL oferă servicii de creare site-uri web profesionale, web design modern, optimizare SEO și branding pentru afaceri din România și internațional.",
+
   alternates: {
     canonical: "https://monarch-digital.online/ro/services",
     languages: {
