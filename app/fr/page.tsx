@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { HomePage } from "../HomePage";
 
 export const metadata: Metadata = {
-  title: "Conception Web & Solutions Digitales pour Entreprises",
-  description:
-    "MONARCH DIGITAL crée des sites web premium, des stratégies SEO, du branding et des solutions digitales pour les entreprises en Europe et à l’international.",
+  title: "Création de Sites Web & SEO pour Entreprises",
+description:
+  "MONARCH DIGITAL conçoit des sites web professionnels et propose des services de web design, référencement naturel (SEO) et branding pour les entreprises francophones et internationales.",
   alternates: {
     canonical: "https://monarch-digital.online/fr",
     languages: {
