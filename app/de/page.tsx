@@ -3,7 +3,7 @@ import { HomePage } from "../HomePage";
 
 export const metadata: Metadata = {
  
-title: "Webdesign & SEO für Unternehmen | MONARCH DIGITAL",
+title: "Webdesign & SEO für Unternehmen",
 description:
   "Professionelles Webdesign, moderne Websites und SEO für Unternehmen in Österreich und Deutschland. MONARCH DIGITAL entwickelt digitale Lösungen für Ihren Online-Erfolg.",
 

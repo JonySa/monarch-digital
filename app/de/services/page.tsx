@@ -3,7 +3,7 @@ import { ServicesContent } from "../../services/ServicesContent";
 
 export const metadata: Metadata = {
  
-title: "Webdesign Agentur, SEO & Website-Erstellung | MONARCH DIGITAL",
+title: "Webdesign Agentur, SEO & Website-Erstellung",
 description:
   "Professionelle Websites erstellen lassen: MONARCH DIGITAL bietet modernes Webdesign, SEO, Branding und digitale Lösungen für Unternehmen in Österreich und Deutschland.",
 
