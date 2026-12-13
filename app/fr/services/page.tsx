@@ -12,6 +12,7 @@ export const metadata: Metadata = {
       de: "https://monarch-digital.online/de/services",
       ro: "https://monarch-digital.online/ro/services",
       fr: "https://monarch-digital.online/fr/services",
+      "x-default": "https://monarch-digital.online/services",
     },
   },
 };

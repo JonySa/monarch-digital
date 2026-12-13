@@ -5,9 +5,16 @@ export const metadata: Metadata = {
   title: "Website Design, SEO & Digital Services",
   description:
     "Discover MONARCH DIGITAL services: custom website development, SEO, Google Business, branding, logo design, business cards, QR codes and digital consulting.",
-  alternates: {
-    canonical: "/services",
+ alternates: {
+  canonical: "/services",
+  languages: {
+    en: "/services",
+    de: "/de/services",
+    ro: "/ro/services",
+    fr: "/fr/services",
+    "x-default": "/services",
   },
+},
   openGraph: {
     title: "Digital Services | MONARCH DIGITAL",
     description:
