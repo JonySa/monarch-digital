@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { ServicesContent } from "../../services/ServicesContent";
 
 export const metadata: Metadata = {
-  title: "Webdesign, SEO & Digitale Dienstleistungen",
-  description:
-    "Entdecken Sie die digitalen Dienstleistungen von MONARCH DIGITAL: Webentwicklung, SEO, Google Business, Branding und individuelle digitale Lösungen.",
+ 
+title: "Webdesign Agentur, SEO & Website-Erstellung | MONARCH DIGITAL",
+description:
+  "Professionelle Websites erstellen lassen: MONARCH DIGITAL bietet modernes Webdesign, SEO, Branding und digitale Lösungen für Unternehmen in Österreich und Deutschland.",
+
   alternates: {
     canonical: "https://monarch-digital.online/de/services",
     languages: {
