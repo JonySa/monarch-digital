@@ -1,8 +1,9 @@
 
+
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
- const baseUrl = "https://monarch-digital.online";
+  const baseUrl = "https://monarch-digital.online";
 
   return [
     {
@@ -17,5 +18,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    {
+      url: `${baseUrl}/portfolio/ttom-innsbruck`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
   ];
 }
+

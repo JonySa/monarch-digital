@@ -539,10 +539,8 @@ const serviceImages = [
 
   {/* SMARTPHONE */}
   <a
-    href="https://ttransport.at/"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Visit TTOM Innsbruck website"
+  href="/portfolio/ttom-innsbruck"
+  aria-label="View TTOM Innsbruck case study by MONARCH DIGITAL"
     className="relative z-10 mt-10 block w-[145px] overflow-hidden rounded-[2rem] border-[5px] border-[#292929] bg-black shadow-[0_25px_70px_rgba(0,0,0,0.8)] transition duration-700 group-hover:-translate-y-2 group-hover:scale-[1.03] sm:w-[165px]"
   >
    <div className="relative aspect-[9/19] overflow-hidden rounded-[1.5rem] bg-black">
