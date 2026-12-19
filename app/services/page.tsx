@@ -1,10 +1,11 @@
+
 import type { Metadata } from "next";
 import { ServicesContent } from "./ServicesContent";
 
 export const metadata: Metadata = {
-  title: "Web Design, SEO & Digital Services",
+  title: "Web Design, Website Development & SEO Services",
   description:
-    "Explore MONARCH DIGITAL services: professional website design and development, SEO, branding and digital solutions for businesses.",
+    "MONARCH DIGITAL provides professional web design, custom website development, SEO optimization and digital solutions for businesses worldwide.",
   alternates: {
     canonical: "/services",
     languages: {
