@@ -8,9 +8,9 @@ const translations = {
   EN: {
     nav: ["Home", "Services", "Portfolio", "About", "Contact"],
     tag: "INDEPENDENT DIGITAL STUDIO",
-hero1: "Premium websites.",
-hero2: "Digital solutions for ambitious businesses.",
-intro: "We build premium websites, strengthen online visibility and create digital experiences for businesses across Europe, the UK and the US.",
+ hero1: "Web design & development.",
+  hero2: "Websites built for ambitious businesses.",
+  intro: "MONARCH DIGITAL designs and develops responsive business websites, improves Google visibility and creates tailored digital solutions for companies across Europe, the UK and the US.",
     explore: "EXPLORE OUR SERVICES",
     contact: "START A PROJECT",
     scroll: "SCROLL TO DISCOVER",
@@ -49,9 +49,9 @@ projectSubtitle: "Digital presence. Professional identity.",
   DE: {
     nav: ["Startseite", "Leistungen", "Projekte", "Über uns", "Kontakt"],
     tag: "UNABHÄNGIGES DIGITALSTUDIO",
-hero1: "Premium-Websites.",
-hero2: "Digitale Lösungen für ambitionierte Unternehmen.",
-intro: "Wir entwickeln hochwertige Websites, stärken die Online-Sichtbarkeit und schaffen digitale Erlebnisse für Unternehmen in Europa, Großbritannien und den USA.",
+ hero1: "Webdesign & Webentwicklung.",
+  hero2: "Websites für ambitionierte Unternehmen.",
+  intro: "MONARCH DIGITAL gestaltet und entwickelt responsive Unternehmenswebsites, verbessert die Sichtbarkeit bei Google und bietet individuelle digitale Lösungen für Unternehmen in Europa, Großbritannien und den USA.",
     explore: "UNSERE LEISTUNGEN",
     contact: "PROJEKT STARTEN",
     scroll: "MEHR ENTDECKEN",
@@ -89,9 +89,9 @@ projectSubtitle: "Digitale Präsenz. Professionelle Identität.",
   RO: {
     nav: ["Acasă", "Servicii", "Portofoliu", "Despre noi", "Contact"],
     tag: "STUDIO DIGITAL INDEPENDENT",
-hero1: "Website-uri premium.",
-hero2: "Soluții digitale pentru afaceri ambițioase.",
-intro: "Creăm website-uri premium, consolidăm vizibilitatea online și dezvoltăm experiențe digitale pentru afaceri din Europa, Marea Britanie și SUA.",
+hero1: "Web design și dezvoltare web.",
+  hero2: "Website-uri pentru afaceri ambițioase.",
+  intro: "MONARCH DIGITAL creează website-uri responsive pentru companii, îmbunătățește vizibilitatea în Google și dezvoltă soluții digitale personalizate pentru afaceri din Europa, Marea Britanie și SUA.",
     explore: "DESCOPERĂ SERVICIILE",
     contact: "ÎNCEPE UN PROIECT",
     scroll: "DESCOPERĂ MAI MULT",
@@ -130,9 +130,9 @@ intro: "Creăm website-uri premium, consolidăm vizibilitatea online și dezvolt
   FR: {
     nav: ["Accueil", "Services", "Portfolio", "À propos", "Contact"],
     tag: "STUDIO DIGITAL INDÉPENDANT",
-hero1: "Sites web premium.",
-hero2: "Des solutions numériques pour les entreprises ambitieuses.",
-intro: "Nous créons des sites web haut de gamme, renforçons la visibilité en ligne et développons des expériences numériques pour les entreprises en Europe, au Royaume-Uni et aux États-Unis.",
+hero1: "Conception et développement web.",
+  hero2: "Des sites web pour les entreprises ambitieuses.",
+  intro: "MONARCH DIGITAL conçoit des sites web adaptatifs pour les entreprises, améliore leur visibilité sur Google et développe des solutions numériques personnalisées en Europe, au Royaume-Uni et aux États-Unis.",
     explore: "DÉCOUVRIR NOS SERVICES",
     contact: "DÉMARRER UN PROJET",
     scroll: "DÉCOUVRIR",
@@ -212,6 +212,12 @@ export function HomePage({ initialLanguage = "EN" }: { initialLanguage?: Languag
   const [language, setLanguage] = useState<Language>(initialLanguage);
   const [menuOpen, setMenuOpen] = useState(false);
   const t = translations[language];
+  const serviceHref = {
+  EN: "/services",
+  DE: "/de/services",
+  RO: "/ro/services",
+  FR: "/fr/services",
+}[language];
 
 const serviceImages = [
   "/images/5.jpeg",
@@ -435,7 +441,7 @@ const serviceImages = [
 
     <div className="monarch-fade-up monarch-delay-4 mt-8 flex flex-wrap gap-3">
       <a
-        href="/services"
+        href={serviceHref}
         className="bg-[#c5a46d] px-7 py-4 text-[10px] font-bold tracking-[0.16em] text-black transition hover:bg-[#e0c18c]"
       >
         {t.explore} ↗
@@ -479,7 +485,7 @@ const serviceImages = [
       </p>
 
       <a
-       href="/services"
+       href={serviceHref}
         className="mt-8 inline-flex items-center gap-3 bg-[#c5a46d] px-6 py-3 text-[10px] font-bold tracking-[0.12em] text-black transition duration-300 hover:bg-[#e0c18c]"
       >
         {t.explore} →
